@@ -1,0 +1,16 @@
+# Simulation artifacts
+*.vcd
+*.fst
+*.vvp
+*_sim
+
+# Generated dataset
+model/test_images.hex
+model/test_labels.hex
+model/test_predictions.hex
+
+# Java build artifacts
+*.class
+
+# macOS
+.DS_Store

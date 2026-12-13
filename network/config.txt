@@ -1,0 +1,55 @@
+# Network structure
+layerSizes = 784,64,32,10
+
+# MNIST
+useMNIST = true
+mnistImagesPathTrain = data/train-images.idx3-ubyte
+mnistLabelsPathTrain = data/train-labels.idx1-ubyte
+mnistImagesPathTest = data/t10k-images.idx3-ubyte
+mnistLabelsPathTest = data/t10k-labels.idx1-ubyte
+
+# Training/Running Mode
+isTraining = true
+runAfterTraining = true
+keepAlive = 1
+runningInputs = inputs.txt
+
+# Training parameters
+lambda = 0.01
+errorThreshold = 1.0E-5
+maxIterations = 40
+
+# Weight initialization
+# 0: manual, 1: random, 2: file
+weightLoading = 1
+heWeights = true
+randomSeed = 42        
+minWeight = -0.05
+maxWeight = 0.05
+
+
+# Truth Table and Testing        
+runWithTable = true
+numberOfTestCases = 60000
+
+
+# Output Behavior
+printWeights = false
+saveWeights = true
+
+# File management
+weightLoadingFileName = relu_9705.bin
+weightSavingFileName = savedWeights.bin
+
+#Truth Table
+readFromFolders = true
+tableInPath = table_in.txt
+tableOutPath = table_out.txt
+inputsFolder = images/inputs/
+outputsFolder = images/outputs/
+
+xStart = 1
+xEnd = 5
+
+yStart = 1
+yEnd = 5
