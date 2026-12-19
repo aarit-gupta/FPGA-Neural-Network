@@ -36,12 +36,6 @@ module dense_layer #(
    logic signed [15:0] weight;
    logic signed [31:0] bias;
 
-   assign weight_address = neuron_index * NUM_INPUTS + input_index;
-   assign bias_address = neuron_index;
-
-   assign input_address = input_index;
-   assign output_address = neuron_index;
-
    typedef enum logic [2:0] {
       IDLE,
       READ_BIAS,
@@ -53,6 +47,12 @@ module dense_layer #(
    } state_t;
 
    state_t state;
+
+   assign bias_address = neuron_index;
+   assign output_address = neuron_index;
+
+   assign input_address = (state == ACCUMULATE && input_index < NUM_INPUTS - 1) ?  input_index + 1 : input_index;
+   assign weight_address = neuron_index * NUM_INPUTS + input_address;
 
    assign mac_enable = (state == ACCUMULATE);
    assign mac_load_bias = (state == LOAD_BIAS);
@@ -132,7 +132,6 @@ module dense_layer #(
                end
                else begin
                   input_index <= input_index + 1;
-                  state <= READ_INPUT;
                end
             end
 

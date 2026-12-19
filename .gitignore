@@ -3,11 +3,14 @@
 *.fst
 *.vvp
 *_sim
+.vscode/*
 
 # Generated dataset
 model/test_images.hex
 model/test_labels.hex
 model/test_predictions.hex
+test_vectors/*
+relu_9705.bin
 
 # Java build artifacts
 *.class

@@ -36,7 +36,7 @@ module accelerator_tb;
       $dumpfile("rtl/accelerator.vcd");
       $dumpvars(0, accelerator_tb);
 
-      $readmemh("model/test_input.hex", test_inputs);
+      $readmemh("model/test_images.hex", test_inputs);
 
       reset = 1;
       start = 0;
@@ -67,8 +67,8 @@ module accelerator_tb;
       $display("Inference latency: %0d ns", end_time - start_time);
       $display("Clock cycles: %0d", (end_time - start_time) / 10);
       
-      if (prediction !== 4'd1) begin
-         $fatal(1, "FAIL: Expected 1, got %0d", prediction);
+      if (prediction !== 4'd7) begin
+         $fatal(1, "FAIL: Expected 7, got %0d", prediction);
       end
       else begin
          $display("Pass: Prediction: %d", prediction);
